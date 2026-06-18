@@ -1,0 +1,19 @@
+.{
+    .name = .chainer_example,
+    .version = "0.0.0",
+    .fingerprint = 0xc935d4f2edac1d56, // Changing this has security and trust implications.
+    .minimum_zig_version = "0.15.2",
+
+    .dependencies = .{
+        .lightmix = .{
+            .url = "https://github.com/haruki7049/lightmix/archive/refs/tags/0.20.4.tar.gz",
+            .hash = "lightmix-0.20.4-SpCovMKYAgBXJzt18gLobSJnlCM-6H3YxgNZq_49s4Vy",
+        },
+    },
+
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}

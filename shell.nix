@@ -1,26 +1,12 @@
-{
-  pkgs ? import <nixpkgs> { },
-}:
-
-let
-  lib = pkgs.lib;
-in
-
-pkgs.mkShell {
-  nativeBuildInputs = [
-    pkgs.zig_0_15
-    pkgs.zls_0_15
-    pkgs.pkg-config
-  ];
-
-  buildInputs = lib.optionals pkgs.stdenv.isLinux [
-    pkgs.alsa-lib
-    pkgs.libpulseaudio
-    pkgs.pipewire
-  ];
-
-  shellHook = ''
-    # Remove NIX_CFLAGS_COMPILE because zig cannot understand it
-    unset NIX_CFLAGS_COMPILE
-  '';
-}
+(import (
+  let
+    lock = builtins.fromJSON (builtins.readFile ./flake.lock);
+    nodeName = lock.nodes.root.inputs.flake-compat;
+  in
+  fetchTarball {
+    url =
+      lock.nodes.${nodeName}.locked.url
+        or "https://github.com/edolstra/flake-compat/archive/${lock.nodes.${nodeName}.locked.rev}.tar.gz";
+    sha256 = lock.nodes.${nodeName}.locked.narHash;
+  }
+) { src = ./.; }).shellNix
